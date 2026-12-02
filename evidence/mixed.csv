@@ -1,0 +1,11 @@
+50000000,1,on_time,healthy,50000000
+150000000,2,on_time,healthy,150000000
+300000000,3,deadline_missed,degraded,
+320000000,3,late,degraded,320000000
+400000000,4,deadline_missed,degraded,
+450000000,4,missing,degraded,
+460000000,4,stale,degraded,460000000
+470000000,5,on_time,degraded,470000000
+550000000,6,on_time,degraded,550000000
+650000000,7,on_time,degraded,650000000
+650000000,7,recovered,healthy,650000000
