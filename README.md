@@ -3,7 +3,7 @@ A robot can keep publishing wheel odometry while a range sensor falls silent. Wh
 
 ## Judge walkthrough
 
-Run `python3 judge-demo.py` from this directory with Python 3 and a C11 compiler (`cc`). It builds the host classifier replay in a temporary directory, replays the existing sustained-dropout comparison, then consumes the resulting supervisor decisions.
+Run `python3 judge-demo.py` from this directory with Python 3 and a C11 compiler (`cc`). It builds the host classifier replay in a temporary directory, replays the existing sustained-dropout comparison, then consumes the resulting supervisor decisions. [Expected synthetic walkthrough](evidence/judge-demo.txt)
 
 - At **300 ms**, the first range deadline miss makes the range sample unavailable. Between the miss and recovery, isolated odometry adds **four ticks** while the fail-together baseline holds at three.
 - At **750 ms**, the third qualifying range heartbeat and the recovery marker both receive `IGNORE`. Range remains unavailable at **760 ms** as the next odometry heartbeat advances both counters.

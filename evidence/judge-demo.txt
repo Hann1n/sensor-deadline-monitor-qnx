@@ -1,0 +1,30 @@
+HOST REPLAY | Virtual time, synthetic sensor heartbeats
+Range samples show sequence IDs. Each used odometry heartbeat adds one tick of synthetic progress.
+Range heartbeats 3 through 5 are omitted. The fail-together baseline pauses while either sensor is degraded.
+
+                                       Monitor   Supervisor   Consumer      Odometry ticks
+Time     Sensor       Event            range     decision     range sample  isolated fail-together
+ 50 ms   range#1      on_time          healthy   USE          sample#1             0             0
+ 60 ms   odometry#1   on_time          healthy   USE          sample#1             1             1
+150 ms   range#2      on_time          healthy   USE          sample#2             1             1
+160 ms   odometry#2   on_time          healthy   USE          sample#2             2             2
+260 ms   odometry#3   on_time          healthy   USE          sample#2             3             3
+300 ms   range#3      deadline_missed  degraded  IGNORE       unavailable          3             3
+350 ms   range#3      missing          degraded  IGNORE       unavailable          3             3
+360 ms   odometry#4   on_time          degraded  USE          unavailable          4             3
+400 ms   range#4      deadline_missed  degraded  IGNORE       unavailable          4             3
+450 ms   range#4      missing          degraded  IGNORE       unavailable          4             3
+460 ms   odometry#5   on_time          degraded  USE          unavailable          5             3
+500 ms   range#5      deadline_missed  degraded  IGNORE       unavailable          5             3
+550 ms   range#5      missing          degraded  IGNORE       unavailable          5             3
+550 ms   range#6      on_time          degraded  IGNORE       unavailable          5             3
+560 ms   odometry#6   on_time          degraded  USE          unavailable          6             3
+650 ms   range#7      on_time          degraded  IGNORE       unavailable          6             3
+660 ms   odometry#7   on_time          degraded  USE          unavailable          7             3
+750 ms   range#8      on_time          degraded  IGNORE       unavailable          7             3
+750 ms   range#8      recovered        healthy   IGNORE       unavailable          7             3
+760 ms   odometry#8   on_time          healthy   USE          unavailable          8             4
+850 ms   range#9      on_time          healthy   USE          sample#9             8             4
+860 ms   odometry#9   on_time          healthy   USE          sample#9             9             5
+950 ms   range#10     on_time          healthy   USE          sample#10            9             5
+960 ms   odometry#10  on_time          healthy   USE          sample#10           10             6
