@@ -1,0 +1,11 @@
+1,on_time,healthy
+2,on_time,healthy
+3,deadline_missed,degraded
+3,late,degraded
+4,deadline_missed,degraded
+4,missing,degraded
+4,stale,degraded
+5,on_time,degraded
+6,on_time,degraded
+7,on_time,degraded
+7,recovered,healthy
